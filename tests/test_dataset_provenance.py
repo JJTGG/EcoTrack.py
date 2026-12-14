@@ -289,3 +289,29 @@ def test_snapshot_rejects_mismatched_result_unit():
             result_unit="tonnes_co2e",
             rounding_policy="none",
         )
+
+
+def test_dataset_review_status_does_not_change_content_digest():
+    approved = make_dataset()
+    reviewed = make_dataset(status=DatasetStatus.REVIEWED)
+
+    assert approved.content_sha256 == reviewed.content_sha256
+
+
+def test_snapshot_rejects_non_object_input_json():
+    factor = make_factor()
+    dataset = make_dataset(factors=(factor,))
+    snapshot = CalculationSnapshot.create(
+        snapshot_id="calc-001",
+        activity_id="activity-001",
+        calculation_version="1.0.0",
+        input_payload={"quantity": "1"},
+        factor=factor,
+        dataset=dataset,
+        result_value=Decimal("1"),
+        result_unit="kg_co2e",
+        rounding_policy="none",
+    )
+
+    with pytest.raises(ValueError, match="JSON object"):
+        replace(snapshot, input_json='["not", "an", "object"]')
