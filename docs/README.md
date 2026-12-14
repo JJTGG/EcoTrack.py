@@ -8,6 +8,7 @@ This directory contains the canonical product, platform, API, and delivery docum
 - [ADR 0001: Platform architecture](architecture/decisions/0001-platform-architecture.md): selected target architecture and technology decisions.
 - [Initial API contract](architecture/api-contract.md): versioned REST route inventory and common conventions.
 - [Backend implementation roadmap](implementation/roadmap.md): phases, dependencies, and exit criteria.
+- [Phase 0 baseline audit](implementation/phase-0-baseline-audit.md): verified repository inventory, CI results, dependency gaps, and the first implementation milestone.
 
 ## Documentation ownership
 
