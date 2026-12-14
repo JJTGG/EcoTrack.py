@@ -58,7 +58,9 @@ The factor registry and request schemas are provisional domain foundations. They
 
 **Implemented:** Immutable dataset manifests with canonical SHA-256 content fingerprints and calculation snapshot records preserving canonical inputs, exact factor/dataset identity, result units, calculation version, and rounding-policy identifier.
 
-**Outstanding:** Rounding-policy implementation, activity-date factor resolution integration, refined domain inputs, factor-source approvals, calculation-path integration, and persistence of immutable snapshots.
+**Implemented:** Initial deterministic calculation engine resolves an approved factor by exact geography and activity date, rejects implicit unit conversion, calculates with Decimal arithmetic, applies an explicit rounding policy, and creates an immutable provenance snapshot.
+
+**Outstanding:** Refined domain inputs, factor-source approvals, source-specific calculation models and unit conversions, API integration, and persistence of immutable snapshots.
 
 **Exit:** Only reviewed factors can produce production estimates; unsupported cases return explicit unavailable/unsupported states.
 
@@ -118,10 +120,10 @@ The factor registry and request schemas are provisional domain foundations. They
 
 ## Next implementation order
 
-1. Complete the factor dataset metadata/versioning and calculation snapshot contracts.
-2. Finalize activity input requirements against the candidate sources and their units/boundaries.
-3. Approve individual factor records only after scientific and licensing review.
-4. Then implement PostgreSQL models, Alembic migrations, and repositories.
-5. Only after persistence and authorization are in place, expose activity-write endpoints.
+1. Finalize source-specific activity input requirements and unit/boundary mappings.
+2. Approve individual factor records only after scientific and licensing review.
+3. Implement PostgreSQL models and Alembic migrations for dataset versions, activities, and immutable calculation snapshots.
+4. Add repository and transaction layers with PostgreSQL integration tests.
+5. Implement authentication and authorization before exposing user activity endpoints.
 
 The health-only API scaffold does not authorize bypassing this order. Do not begin account tables or activity endpoints while the scientific input and calculation-provenance contracts remain unresolved.
