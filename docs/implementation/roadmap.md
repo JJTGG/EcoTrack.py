@@ -10,8 +10,9 @@
 - A FastAPI application factory and liveness/readiness endpoints are implemented. No activity-write or account endpoints are exposed.
 - Provisional Pydantic activity request schemas are implemented with Decimal quantities, explicit units, timezone-aware timestamps, and food mass inputs.
 - An immutable factor registry is implemented. It requires source and license provenance, approval status, effective dates, exact geography, and explicit dataset selection. It never silently falls back to another region.
+- Immutable factor dataset manifests, canonical content fingerprints, calculation snapshots, and a Decimal-based deterministic calculation engine are implemented. The engine rejects unapproved datasets, unsupported geography, invalid effective dates, and implicit unit conversion.
 - Candidate factor sources and their methodological/licensing limitations are documented. No external factor dataset or factor record has been approved or imported.
-- Latest GitHub Actions run: 75 tests passed across the Python 3.10–3.13 matrix; wheel/source builds, package metadata validation, installed-wheel smoke test, and dependency checks passed.
+- Latest verified GitHub Actions run: 106 tests passed on each Python 3.10–3.13 matrix job; wheel/source builds, package metadata validation, installed-wheel smoke test, and dependency checks passed.
 - The frontend repository rename to `JJTGG/EcoTrack.js` is confirmed. Its post-rename static build and GitHub Pages deployment jobs passed.
 
 The factor registry and request schemas are provisional domain foundations. They are not yet connected to calculation, persistence, or API activity routes.
