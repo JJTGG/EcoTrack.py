@@ -1,6 +1,6 @@
 """Validated API request contracts.
 
-These models define canonical transport shapes only. They do not calculate
+These models define provisional transport shapes only. They do not calculate
 emissions, select factors, or imply that the current illustrative factors
 are suitable for production estimates.
 """
