@@ -42,7 +42,7 @@ Effective intervals are half-open: `effective_from <= date < effective_until`. A
 - It is not yet connected to the API or persistence layer.
 - The registry does not replace a scientific review or a licensing decision.
 
-The source assessment and candidate datasets are maintained in [factor-source-assessment.md](../scientific/factor-source-assessment.md).
+The source assessment and candidate datasets are maintained in [factor-source-assessment.md](../scientific/factor-source-assessment.md). Dataset versioning and calculation reproducibility are specified in [dataset-snapshots.md](dataset-snapshots.md).
 
 ## Verification
 
