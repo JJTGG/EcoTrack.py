@@ -47,17 +47,47 @@ def test_energy_request_accepts_kwh_payload():
     assert request.inputs.consumption.value == 8.25
 
 
-def test_diet_request_accepts_supported_food_shape():
+def test_diet_request_accepts_food_mass():
     request = adapter.validate_python(
         {
             "category": "diet",
             "occurred_at": "2026-12-14T09:30:00+01:00",
-            "inputs": {"food_type": "beef", "servings": "1.5"},
+            "inputs": {
+                "food_item": "beef",
+                "mass": {"value": "150", "unit": "g"},
+            },
         }
     )
 
     assert isinstance(request, DietaryActivityCreate)
-    assert request.inputs.servings == 1.5
+    assert request.inputs.food_item == "beef"
+    assert request.inputs.mass.value == 150
+    assert request.inputs.mass.unit == "g"
+
+
+def test_diet_request_rejects_generic_diet_pattern():
+    with pytest.raises(ValidationError, match="food product"):
+        adapter.validate_python(
+            {
+                "category": "diet",
+                "occurred_at": "2026-12-14T09:30:00+01:00",
+                "inputs": {
+                    "food_item": "omnivore",
+                    "mass": {"value": "150", "unit": "g"},
+                },
+            }
+        )
+
+
+def test_diet_request_rejects_missing_mass():
+    with pytest.raises(ValidationError):
+        adapter.validate_python(
+            {
+                "category": "diet",
+                "occurred_at": "2026-12-14T09:30:00+01:00",
+                "inputs": {"food_item": "beef"},
+            }
+        )
 
 
 @pytest.mark.parametrize(
