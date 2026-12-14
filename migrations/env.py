@@ -1,6 +1,5 @@
 """Alembic environment for EcoTrack database migrations."""
 
-from logging.config import fileConfig
 import os
 
 from alembic import context
@@ -12,8 +11,6 @@ import ecotrack.persistence.models  # noqa: F401
 
 config = context.config
 
-if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
 
 target_metadata = Base.metadata
 
