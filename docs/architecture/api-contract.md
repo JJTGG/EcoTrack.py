@@ -7,6 +7,17 @@
 
 This document defines the first-party API surface to implement. It is not evidence that these routes currently exist. The generated OpenAPI document and tested implementation become authoritative once the API is built.
 
+## Operational health endpoints
+
+These endpoints are outside the versioned `/api/v1` business API so infrastructure can probe the process without depending on account or activity routes.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/health/live` | Process liveness |
+| GET | `/health/ready` | Service readiness; currently process-only until external dependencies are introduced |
+
+The initial FastAPI boundary implements these two routes. Readiness must include database and other critical dependency checks once those dependencies exist.
+
 ## Conventions
 
 - Use UUIDs for externally addressable resource identifiers.
