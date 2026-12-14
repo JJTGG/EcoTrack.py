@@ -22,6 +22,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ecotrack.persistence.base import Base
+from ecotrack.persistence.types import ExactDecimal
 
 
 _json_type = JSON().with_variant(JSONB(), "postgresql")
@@ -76,9 +77,9 @@ class EmissionFactorRecord(Base):
 
     __tablename__ = "emission_factors"
     __table_args__ = (
-        CheckConstraint("value >= 0", name="ck_emission_factor_non_negative"),
+        CheckConstraint("CAST(value AS NUMERIC) >= 0", name="ck_emission_factor_non_negative"),
         CheckConstraint(
-            "uncertainty_percent IS NULL OR uncertainty_percent >= 0",
+            "uncertainty_percent IS NULL OR CAST(uncertainty_percent AS NUMERIC) >= 0",
             name="ck_emission_factor_uncertainty_non_negative",
         ),
         CheckConstraint(
@@ -107,7 +108,7 @@ class EmissionFactorRecord(Base):
     )
     category: Mapped[str] = mapped_column(String(80), nullable=False)
     activity_key: Mapped[str] = mapped_column(String(120), nullable=False)
-    value: Mapped[Decimal] = mapped_column(Numeric(asdecimal=True), nullable=False)
+    value: Mapped[Decimal] = mapped_column(ExactDecimal(), nullable=False)
     input_unit: Mapped[str] = mapped_column(String(80), nullable=False)
     output_unit: Mapped[str] = mapped_column(String(80), nullable=False)
     geography: Mapped[str] = mapped_column(String(120), nullable=False)
@@ -126,7 +127,7 @@ class EmissionFactorRecord(Base):
     status: Mapped[str] = mapped_column(String(16), nullable=False)
     gwp_basis: Mapped[str | None] = mapped_column(String(120), nullable=True)
     uncertainty_percent: Mapped[Decimal | None] = mapped_column(
-        Numeric(asdecimal=True), nullable=True
+        ExactDecimal(), nullable=True
     )
     assumptions: Mapped[list[str]] = mapped_column(
         _json_type, nullable=False, default=list
