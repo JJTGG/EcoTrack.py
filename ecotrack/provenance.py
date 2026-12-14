@@ -7,6 +7,9 @@ from hashlib import sha256
 import json
 from typing import Any
 
+from ecotrack.datasets import FactorDataset
+from ecotrack.factors import EmissionFactor, FactorStatus
+
 
 def _canonical_json(value: Any) -> str:
     try:
@@ -62,6 +65,21 @@ class CalculationSnapshot:
         calculated_at: datetime | None = None,
     ) -> "CalculationSnapshot":
         """Create a snapshot from a resolved factor and versioned dataset."""
+        if not isinstance(factor, EmissionFactor):
+            raise TypeError("factor must be an EmissionFactor.")
+        if not isinstance(dataset, FactorDataset):
+            raise TypeError("dataset must be a FactorDataset.")
+        if not dataset.is_eligible:
+            raise ValueError("A calculation snapshot requires an approved dataset.")
+        if factor not in dataset.factors:
+            raise ValueError("factor must belong to the supplied dataset version.")
+        if factor.status is not FactorStatus.APPROVED or not factor.redistribution_approved:
+            raise ValueError("A calculation snapshot requires an approved factor.")
+        if result_unit != factor.output_unit:
+            raise ValueError("result_unit must match the factor output_unit.")
+        if not isinstance(input_payload, dict):
+            raise ValueError("input_payload must be a JSON object.")
+
         input_json = _canonical_json(input_payload)
         return cls(
             snapshot_id=snapshot_id,
