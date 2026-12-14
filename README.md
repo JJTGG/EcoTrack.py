@@ -271,6 +271,26 @@ Each component has a distinct responsibility:
 
 This is a proposed structure. The actual repository may organize its code differently.
 
+## Optional HTTP API
+
+EcoTrack also includes an initial FastAPI service boundary. The calculation library remains usable without installing the web-service dependencies.
+
+Install the API extra:
+
+```bash
+python -m pip install -e ".[api]"
+```
+
+Run the ASGI application locally:
+
+```bash
+uvicorn ecotrack.api:app --reload
+```
+
+The initial service exposes `/health/live`, `/health/ready`, and generated OpenAPI documentation at `/openapi.json`. Activity-write endpoints are intentionally not available yet: durable persistence, account isolation, authorization, and approved emission-factor datasets must be implemented first.
+
+The provisional request-validation models are documented in [the API schema specification](docs/implementation/activity-request-schemas.md). See the [backend API foundation](docs/implementation/api-foundation.md) for current limitations.
+
 ## Contributing
 
 We welcome contributions from developers, sustainability enthusiasts, technical writers, and anyone interested in making carbon footprint tracking more useful and accessible.
