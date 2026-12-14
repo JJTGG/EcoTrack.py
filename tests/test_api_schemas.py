@@ -133,3 +133,18 @@ def test_activity_request_rejects_unsupported_transport_mode():
                 },
             }
         )
+
+
+@pytest.mark.parametrize("value", ["NaN", "Infinity", "-Infinity"])
+def test_activity_request_rejects_non_finite_quantities(value):
+    with pytest.raises(ValidationError):
+        adapter.validate_python(
+            {
+                "category": "energy",
+                "occurred_at": "2026-12-14T09:30:00+01:00",
+                "inputs": {
+                    "source": "electricity",
+                    "consumption": {"value": value, "unit": "kWh"},
+                },
+            }
+        )
