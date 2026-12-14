@@ -161,3 +161,20 @@ def test_registry_rejects_duplicate_factor_ids():
 
     with pytest.raises(ValueError, match="unique"):
         FactorRegistry((first, second))
+
+
+def test_factor_rejects_non_boolean_redistribution_approval():
+    with pytest.raises(TypeError, match="must be a bool"):
+        make_factor(redistribution_approved="yes")
+
+
+def test_factor_rejects_datetime_where_date_is_required():
+    from datetime import datetime
+
+    with pytest.raises(TypeError, match="effective_from must be a date"):
+        make_factor(effective_from=datetime(2026, 1, 1))
+
+
+def test_registry_rejects_non_factor_entries():
+    with pytest.raises(TypeError, match="EmissionFactor"):
+        FactorRegistry(("not-a-factor",))
