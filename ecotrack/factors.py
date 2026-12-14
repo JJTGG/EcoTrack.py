@@ -78,6 +78,19 @@ class EmissionFactor:
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{field_name} must be a non-empty string.")
 
+        for field_name in ("effective_from", "retrieved_on"):
+            if type(getattr(self, field_name)) is not date:
+                raise TypeError(f"{field_name} must be a date.")
+
+        if self.effective_until is not None and type(self.effective_until) is not date:
+            raise TypeError("effective_until must be a date or None.")
+
+        if self.source_published_on is not None and type(self.source_published_on) is not date:
+            raise TypeError("source_published_on must be a date or None.")
+
+        if not isinstance(self.redistribution_approved, bool):
+            raise TypeError("redistribution_approved must be a bool.")
+
         if not isinstance(self.value, Decimal):
             raise TypeError("value must be a Decimal.")
         if not self.value.is_finite() or self.value < 0:
@@ -137,6 +150,9 @@ class FactorRegistry:
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "factors", tuple(self.factors))
+        if any(not isinstance(factor, EmissionFactor) for factor in self.factors):
+            raise TypeError("factors must contain only EmissionFactor records.")
+
         factor_ids = [factor.factor_id for factor in self.factors]
         if len(factor_ids) != len(set(factor_ids)):
             raise ValueError("factor_id values must be unique within a registry.")
