@@ -79,7 +79,9 @@ The factor registry and request schemas are provisional domain foundations. They
 
 **Implemented:** FastAPI application factory and process-only health endpoints.
 
-**Outstanding:** Database engine/session configuration, models, migrations, persistence, and PostgreSQL integration tests. Readiness currently does not check a database because none is connected.
+**Implemented:** Optional SQLAlchemy 2.x/Psycopg 3 dependencies, engine/session factory, factor dataset and factor ORM models, transactional insert/load repository with digest verification, and initial Alembic migration. SQLite tests cover persistence round-trips and migration application. PostgreSQL-only immutability and approval triggers are included in the migration.
+
+**Outstanding:** Run migrations and integration tests against a real PostgreSQL instance; add activity/workspace/account schema only after authorization design; persist calculation snapshots; connect readiness to configured database health.
 
 **Exit:** API can persist and retrieve authorized user data, with migrations and repeatable tests.
 
