@@ -36,7 +36,9 @@ def save_factor_dataset(session: Session, dataset: FactorDataset) -> FactorDatas
         license_id=dataset.license_id,
         attribution=dataset.attribution,
         redistribution_approved=dataset.redistribution_approved,
-        status=dataset.status.value,
+        # Stage the parent as draft so factor rows can be inserted first.
+        # The final status transition is validated by the database migration.
+        status=DatasetStatus.DRAFT.value,
         methodology=dataset.methodology,
         notes=list(dataset.notes),
         content_sha256=dataset.content_sha256,
@@ -70,6 +72,8 @@ def save_factor_dataset(session: Session, dataset: FactorDataset) -> FactorDatas
         ],
     )
     session.add(record)
+    session.flush()
+    record.status = dataset.status.value
     session.flush()
     return record
 
