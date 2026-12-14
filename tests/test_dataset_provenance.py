@@ -3,7 +3,7 @@
 from dataclasses import FrozenInstanceError
 from datetime import date, datetime, timezone
 from decimal import Decimal
-import json
+from dataclasses import replace
 
 import pytest
 
@@ -232,8 +232,60 @@ def test_snapshot_rejects_tampered_input_hash():
 
     with pytest.raises(ValueError, match="does not match"):
         CalculationSnapshot(
-            **{
-                **snapshot.__dict__,
-                "input_sha256": "0" * 64,
-            }
+            replace(snapshot, input_sha256="0" * 64)
+        )
+
+
+
+def test_snapshot_rejects_unapproved_dataset():
+    factor = make_factor()
+    dataset = make_dataset(factors=(factor,), status=DatasetStatus.REVIEWED)
+
+    with pytest.raises(ValueError, match="approved dataset"):
+        CalculationSnapshot.create(
+            snapshot_id="calc-001",
+            activity_id="activity-001",
+            calculation_version="1.0.0",
+            input_payload={"quantity": "1"},
+            factor=factor,
+            dataset=dataset,
+            result_value=Decimal("1"),
+            result_unit="kg_co2e",
+            rounding_policy="none",
+        )
+
+
+def test_snapshot_rejects_factor_from_another_dataset():
+    factor = make_factor(dataset_id="other-dataset")
+    dataset = make_dataset()
+
+    with pytest.raises(ValueError, match="belong to the supplied dataset"):
+        CalculationSnapshot.create(
+            snapshot_id="calc-001",
+            activity_id="activity-001",
+            calculation_version="1.0.0",
+            input_payload={"quantity": "1"},
+            factor=factor,
+            dataset=dataset,
+            result_value=Decimal("1"),
+            result_unit="kg_co2e",
+            rounding_policy="none",
+        )
+
+
+def test_snapshot_rejects_mismatched_result_unit():
+    factor = make_factor()
+    dataset = make_dataset(factors=(factor,))
+
+    with pytest.raises(ValueError, match="result_unit"):
+        CalculationSnapshot.create(
+            snapshot_id="calc-001",
+            activity_id="activity-001",
+            calculation_version="1.0.0",
+            input_payload={"quantity": "1"},
+            factor=factor,
+            dataset=dataset,
+            result_value=Decimal("1"),
+            result_unit="tonnes_co2e",
+            rounding_policy="none",
         )
