@@ -168,7 +168,7 @@ def upgrade() -> None:
             CREATE FUNCTION ecotrack_validate_dataset_approval()
             RETURNS trigger
             LANGUAGE plpgsql
-            AS $
+            AS $ecotrack$
             BEGIN
                 IF NEW.status = 'approved' THEN
                     IF NEW.redistribution_approved IS NOT TRUE THEN
@@ -193,7 +193,7 @@ def upgrade() -> None:
                 END IF;
                 RETURN NEW;
             END;
-            $;
+            $ecotrack$;
             """
         )
         op.execute(
