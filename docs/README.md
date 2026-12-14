@@ -7,6 +7,7 @@ This directory contains the canonical product, platform, API, and delivery docum
 - [Product requirements](product/requirements.md): product definition, users, functional scope, scientific integrity, privacy, and release criteria.
 - [ADR 0001: Platform architecture](architecture/decisions/0001-platform-architecture.md): selected target architecture and technology decisions.
 - [Initial API contract](architecture/api-contract.md): versioned REST route inventory and common conventions.
+- [Personal data and workspace schema proposal](architecture/personal-data-model.md): proposed identity, session, workspace, activity, and immutable calculation data model; explicitly gated from implementation.
 - [Backend implementation roadmap](implementation/roadmap.md): phases, dependencies, and exit criteria.
 - [Phase 0 baseline audit](implementation/phase-0-baseline-audit.md): verified repository inventory, CI results, dependency gaps, and the first implementation milestone.
 
