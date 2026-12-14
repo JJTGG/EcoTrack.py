@@ -125,3 +125,7 @@ validated until their provenance has been established and documented.
 
 When authoritative sources are adopted, list them here along with the
 specific factors derived from each source.
+
+## Production approval status
+
+As of 2026-12-14, no external factor dataset or individual factor has been approved for production use. All values in the current calculation module remain illustrative development defaults. Candidate sources, geographic coverage, licensing, and methodology risks are assessed in [the emission-factor source assessment](scientific/factor-source-assessment.md).
