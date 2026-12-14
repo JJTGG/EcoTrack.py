@@ -39,4 +39,4 @@ The readiness endpoint currently checks only that the application responds. It m
 
 ## Verification
 
-API tests use FastAPI's TestClient and verify both health routes plus OpenAPI path registration. CI installs the `api` and `dev` extras before running the test suite.
+API tests use HTTPX's asynchronous client with ASGITransport and verify both health routes plus OpenAPI path registration. Pydantic request-schema tests cover category discrimination, explicit units, decimal validation, timezone offsets, unsupported values, and rejection of unknown fields. CI installs the `api` and `dev` extras before running the test suite.
