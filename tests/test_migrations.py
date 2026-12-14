@@ -32,5 +32,10 @@ def test_initial_factor_catalog_migration_upgrades_clean_database(
             "content_sha256",
             "redistribution_approved",
         }.issubset(dataset_columns)
+
+        command.downgrade(config, "base")
+        downgraded_tables = set(inspect(engine).get_table_names())
+        assert "factor_datasets" not in downgraded_tables
+        assert "emission_factors" not in downgraded_tables
     finally:
         engine.dispose()
