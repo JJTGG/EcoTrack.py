@@ -1,6 +1,6 @@
 # Canonical activity request schemas
 
-**Status:** Implemented and tested as validation contracts  
+**Status:** Provisional validation contracts; not yet exposed through an activity endpoint  
 **Module:** `ecotrack.api_schemas`
 
 ## Purpose
@@ -13,14 +13,15 @@ These schemas are a transport-validation boundary. They do not select emission f
 
 - `transportation`: supported mode and distance in kilometres.
 - `energy`: supported energy source and consumption in kWh.
-- `diet`: supported food type and serving quantity.
+- `diet`: a named food product and explicit mass in grams or kilograms.
 
-The schema accepts the existing domain categories to preserve a migration path. That does not mean their current default factors are scientifically approved. Dietary serving sizes remain undefined, and the factor values remain illustrative.
+The request models are provisional and must be refined alongside reviewed factor datasets. The dietary schema intentionally records a food product and mass rather than a serving or broad diet pattern. Current legacy calculation factors remain illustrative and are not suitable for production estimates.
 
 ## Safety and integrity rules
 
 - All activity timestamps require an explicit timezone offset.
 - Quantities use Decimal rather than binary floating-point at the API boundary.
+- Dietary inputs require a named food product and mass; broad labels such as omnivore, vegetarian, and vegan are rejected.
 - Quantities cannot be negative or non-finite.
 - Units are explicit and constrained by category.
 - Unknown fields are rejected rather than silently discarded.
