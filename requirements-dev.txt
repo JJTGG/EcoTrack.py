@@ -1,1 +1,2 @@
-pytest>=8.0,<10.0
+# Install the package with its API and development dependencies from the repository root.
+-e .[api,dev]
