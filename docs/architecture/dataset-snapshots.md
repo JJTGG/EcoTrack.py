@@ -54,7 +54,7 @@ A later dataset correction or new factor release must never mutate an existing s
 - No calculation function currently creates these snapshots.
 - No database persistence, foreign keys, append-only enforcement, or migration exists yet.
 - The hash is not a signature and does not provide tamper evidence if an attacker can rewrite both content and digest in storage.
-- The rounding policy is captured as an identifier; the policy implementation and precision rules still require specification.
+- The rounding policy is captured as an identifier. The initial Decimal-based rounding implementation and explicit precision/mode contract are now available in [calculation-engine.md](calculation-engine.md).
 - Factor eligibility against the activity's effective date must be performed by the resolution service before snapshot creation.
 
 ## Verification
