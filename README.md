@@ -271,6 +271,10 @@ Each component has a distinct responsibility:
 
 This is a proposed structure. The actual repository may organize its code differently.
 
+## Factor catalog persistence
+
+The optional database extra provides SQLAlchemy 2.x, Psycopg 3, and Alembic. The initial migration persists versioned factor datasets and their factor records; it does not yet persist user activities or calculation snapshots. See [factor catalog persistence](docs/architecture/factor-catalog-persistence.md).
+
 ## Deterministic calculation engine
 
 The backend now includes an initial Decimal-based calculation path that resolves an approved factor from a versioned dataset, applies an explicit rounding policy, and returns an immutable calculation snapshot. This is a domain capability only: no production factor dataset is bundled, and the API does not expose it yet. See [the calculation engine architecture](docs/architecture/calculation-engine.md).
