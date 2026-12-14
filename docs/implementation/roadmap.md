@@ -12,8 +12,9 @@
 - An immutable factor registry is implemented. It requires source and license provenance, approval status, effective dates, exact geography, and explicit dataset selection. It never silently falls back to another region.
 - Immutable factor dataset manifests, canonical content fingerprints, calculation snapshots, and a Decimal-based deterministic calculation engine are implemented. The engine rejects unapproved datasets, unsupported geography, invalid effective dates, and implicit unit conversion.
 - Candidate factor sources and their methodological/licensing limitations are documented. No external factor dataset or factor record has been approved or imported.
-- Latest verified GitHub Actions run: 119 tests passed on each Python 3.10–3.13 matrix job; package build and installed-wheel smoke test passed. wheel/source builds, package metadata validation, installed-wheel smoke test, and dependency checks passed.
+- Latest verified GitHub Actions run: 119 tests passed on each Python 3.10–3.13 matrix job; package build and installed-wheel smoke test passed. Wheel/source builds, package metadata validation, installed-wheel smoke test, and dependency checks passed.
 - The frontend repository rename to `JJTGG/EcoTrack.js` is confirmed. Its post-rename static build and GitHub Pages deployment jobs passed.
+- A proposed personal-data/workspace schema document now defines identity, sessions, personal workspaces, memberships, activity ownership, immutable calculation snapshots, idempotency, and security controls. It is design documentation only; no account/activity tables or endpoints were added.
 
 The factor registry and request schemas are provisional domain foundations. They are not yet connected to calculation, persistence, or API activity routes.
 
@@ -71,7 +72,7 @@ The factor registry and request schemas are provisional domain foundations. They
 2. Keep the FastAPI service layer separate from the calculation library.
 3. Add SQLAlchemy 2.x and Psycopg 3 integration.
 4. Add Alembic migrations.
-5. Implement users, opaque sessions, personal workspaces, memberships, activities, factor metadata, and calculation snapshots.
+5. Implement users, opaque sessions, personal workspaces, memberships, activities, factor metadata, and calculation snapshots only after the design gates are met.
 6. Implement transaction boundaries and repository/service layers.
 7. Add database constraints and indexes.
 8. Extend readiness checks to verify critical dependencies.
@@ -81,7 +82,7 @@ The factor registry and request schemas are provisional domain foundations. They
 
 **Implemented:** Optional SQLAlchemy 2.x/Psycopg 3 dependencies, engine/session factory, factor dataset and factor ORM models, transactional insert/load repository with digest verification, and initial Alembic migration. SQLite tests cover persistence round-trips and migration application. PostgreSQL-only immutability and approval triggers are included in the migration.
 
-**Outstanding:** Run migrations and integration tests against a real PostgreSQL instance; add activity/workspace/account schema only after authorization design; persist calculation snapshots; connect readiness to configured database health. The current migration test exercises SQLite upgrade/downgrade; PostgreSQL trigger behavior has not yet been executed against a live PostgreSQL server.
+**Outstanding:** Run migrations and integration tests against a real PostgreSQL instance; persist calculation snapshots; connect readiness to configured database health. The current migration test exercises SQLite upgrade/downgrade; PostgreSQL trigger behavior has not yet been executed against a live PostgreSQL server. Account/workspace/activity schema remains gated by the scientific input contract, activity revision semantics, and identity/security policy decisions.
 
 **Exit:** API can persist and retrieve authorized user data, with migrations and repeatable tests.
 
@@ -123,10 +124,12 @@ The factor registry and request schemas are provisional domain foundations. They
 
 ## Next implementation order
 
-1. Finalize source-specific activity input requirements and unit/boundary mappings.
+1. Finalize source-specific activity inputs, units, calculation boundaries, and validation.
 2. Approve individual factor records only after scientific and licensing review.
-3. Implement PostgreSQL models and Alembic migrations for dataset versions, activities, and immutable calculation snapshots.
-4. Add repository and transaction layers with PostgreSQL integration tests.
-5. Implement authentication and authorization before exposing user activity endpoints.
+3. Review the [personal data and workspace schema proposal](../architecture/personal-data-model.md) against the API and frontend contracts; resolve identity, session, activity revision, idempotency, and deletion policies.
+4. Execute the existing factor-catalog migration and PostgreSQL-specific triggers against a real PostgreSQL test service; add PostgreSQL integration CI.
+5. Only after gates 1–4, implement explicit identity, workspace, activity, and immutable snapshot migrations.
+6. Add repository/application-service transaction layers and PostgreSQL integration tests.
+7. Implement authentication, CSRF, and workspace authorization before exposing user activity endpoints.
 
-The health-only API scaffold does not authorize bypassing this order. Do not begin account tables or activity endpoints while the scientific input and calculation-provenance contracts remain unresolved.
+The health-only API scaffold does not authorize bypassing this order. The personal-data schema document is a proposal, not an implemented or approved database contract. Do not create account/activity tables or expose activity endpoints while the named prerequisites remain unresolved.
