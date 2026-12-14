@@ -39,6 +39,10 @@ class FactorDatasetRecord(Base):
             name="ck_factor_dataset_status",
         ),
         CheckConstraint(
+            "status <> 'approved' OR redistribution_approved = true",
+            name="ck_factor_dataset_approved_license",
+        ),
+        CheckConstraint(
             "length(content_sha256) = 64",
             name="ck_factor_dataset_digest_length",
         ),
@@ -90,6 +94,11 @@ class EmissionFactorRecord(Base):
             "status IN ('draft', 'reviewed', 'approved', 'retired')",
             name="ck_emission_factor_status",
         ),
+        CheckConstraint(
+            "status <> 'approved' OR redistribution_approved = true",
+            name="ck_emission_factor_approved_license",
+        ),
+        UniqueConstraint("dataset_record_id", "factor_id", name="uq_dataset_factor_key"),
         Index(
             "ix_emission_factor_lookup",
             "category",
@@ -99,7 +108,8 @@ class EmissionFactorRecord(Base):
         ),
     )
 
-    factor_id: Mapped[str] = mapped_column(String(160), primary_key=True)
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
+    factor_id: Mapped[str] = mapped_column(String(160), nullable=False)
     dataset_record_id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True),
         ForeignKey("factor_datasets.id", ondelete="RESTRICT"),
