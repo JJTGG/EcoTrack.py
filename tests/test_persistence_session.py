@@ -64,7 +64,7 @@ def test_database_url_is_required(monkeypatch):
 
 
 def test_postgres_requires_psycopg_three():
-    with pytest.raises(ValueError, match="postgresql\+psycopg"):
+    with pytest.raises(ValueError, match=r"postgresql\+psycopg"):
         create_database_engine("postgresql://user:secret@localhost/ecotrack")
 
 
