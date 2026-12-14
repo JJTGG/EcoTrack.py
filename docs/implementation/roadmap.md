@@ -1,53 +1,80 @@
 # EcoTrack backend implementation roadmap
 
-**Status:** Planned work breakdown  
+**Status:** In progress  
 **Scope:** JJTGG/EcoTrack.py
+
+## Verified implementation status — 2026-12-14
+
+- Phase 0 baseline audit and repository documentation are committed.
+- Package metadata now declares the optional API and development extras. The API remains optional so the calculation library can be installed independently.
+- A FastAPI application factory and liveness/readiness endpoints are implemented. No activity-write or account endpoints are exposed.
+- Provisional Pydantic activity request schemas are implemented with Decimal quantities, explicit units, timezone-aware timestamps, and food mass inputs.
+- An immutable factor registry is implemented. It requires source and license provenance, approval status, effective dates, exact geography, and explicit dataset selection. It never silently falls back to another region.
+- Candidate factor sources and their methodological/licensing limitations are documented. No external factor dataset or factor record has been approved or imported.
+- Latest GitHub Actions run: 75 tests passed across the Python 3.10–3.13 matrix; wheel/source builds, package metadata validation, installed-wheel smoke test, and dependency checks passed.
+- The frontend repository rename to `JJTGG/EcoTrack.js` is confirmed. Its post-rename static build and GitHub Pages deployment jobs passed.
+
+The factor registry and request schemas are provisional domain foundations. They are not yet connected to calculation, persistence, or API activity routes.
 
 ## Working rules
 
-- Inspect the complete current repository before changing its structure.
 - Keep the existing calculation library independently importable.
 - Do not claim scientific validity for illustrative values.
 - Do not change licensing files until rights and contribution history are reviewed.
 - Every behavior change needs tests.
 - Keep migrations explicit; never create production tables through ORM auto-create at startup.
 - No secrets or real user data in fixtures, logs, or commits.
+- Never silently substitute an unrelated region's emission factor.
+- Preserve the original activity input and every calculation's factor/dataset provenance.
 
 ## Phase 0 — Baseline and repository hygiene
 
-1. Capture the complete tracked file tree and default branch state.
-2. Run the existing test suite in a clean environment and record actual results.
+1. Capture the complete current repository tree and default branch state.
+2. Record test, package-build, and frontend deployment results.
 3. Inspect package metadata, workflows, dependency constraints, license history, and contribution records.
 4. Identify public API compatibility risks in the existing Python package.
 5. Establish formatting, linting, type-checking, and test commands.
-6. Add documentation links to the root README.
+6. Add documentation links to the root READMEs.
+
+**Progress:** Baseline audit and docs are committed. Full license/contributor-history review and formal formatting/lint/type-check tooling remain open.
 
 **Exit:** Reproducible baseline with known test status, dependencies, repository structure, and unresolved risks.
 
 ## Phase 1 — Calculation domain and scientific data
 
-1. Define canonical activity input schemas and units.
-2. Separate factor data from calculation functions.
-3. Define factor, dataset, and methodology metadata.
-4. Define immutable dataset versioning.
-5. Define calculation result provenance and rounding policy.
-6. Remove illustrative defaults from production calculation paths.
-7. Add tests for unit conversions, invalid values, boundary behavior, reproducibility, and unsupported coverage.
-8. Review source licenses and attribution for every proposed factor dataset.
+1. Define provisional activity input schemas and units.
+2. Separate factor metadata from calculation functions.
+3. Define factor provenance, approval, geography, and effective-date selection.
+4. Define immutable dataset versioning and dataset-level metadata.
+5. Define calculation result provenance, precision, and rounding policy.
+6. Refine transport inputs to distinguish vehicle class, fuel/powertrain, vehicle-km, and passenger-km.
+7. Refine electricity inputs to distinguish grid region, reference period, location-based/market-based method, and scope.
+8. Use food product identity and mass rather than undefined servings or diet-pattern labels.
+9. Independently review source licenses and attribution for every proposed factor dataset.
+10. Remove illustrative defaults from production calculation paths.
+11. Add tests for unit conversions, invalid values, boundary behavior, reproducibility, and unsupported coverage.
+
+**Implemented:** Provisional request schemas, factor record validation, exact-geography registry resolution, and candidate-source assessment.
+
+**Outstanding:** Dataset-level immutable version objects, calculation snapshot/provenance contract, rounding policy, refined domain inputs, factor-source approvals, and calculation-path integration.
 
 **Exit:** Only reviewed factors can produce production estimates; unsupported cases return explicit unavailable/unsupported states.
 
 ## Phase 2 — Backend application and persistence
 
 1. Introduce application settings and environment validation.
-2. Add FastAPI as a separate service layer.
+2. Keep the FastAPI service layer separate from the calculation library.
 3. Add SQLAlchemy 2.x and Psycopg 3 integration.
 4. Add Alembic migrations.
-5. Implement users, sessions, personal workspaces, memberships, activities, factor metadata, and calculation snapshots.
+5. Implement users, opaque sessions, personal workspaces, memberships, activities, factor metadata, and calculation snapshots.
 6. Implement transaction boundaries and repository/service layers.
 7. Add database constraints and indexes.
-8. Add live and readiness health checks.
+8. Extend readiness checks to verify critical dependencies.
 9. Add integration tests against PostgreSQL.
+
+**Implemented:** FastAPI application factory and process-only health endpoints.
+
+**Outstanding:** Database engine/session configuration, models, migrations, persistence, and PostgreSQL integration tests. Readiness currently does not check a database because none is connected.
 
 **Exit:** API can persist and retrieve authorized user data, with migrations and repeatable tests.
 
@@ -87,6 +114,12 @@
 
 **Exit:** Backend is ready to support a controlled public beta.
 
-## Initial implementation order
+## Next implementation order
 
-Do not begin with account tables or endpoints before the scientific domain model is clarified. The first code milestone is a calculation/factor audit and test baseline, followed by immutable factor and calculation contracts. The API and database depend on those contracts.
+1. Complete the factor dataset metadata/versioning and calculation snapshot contracts.
+2. Finalize activity input requirements against the candidate sources and their units/boundaries.
+3. Approve individual factor records only after scientific and licensing review.
+4. Then implement PostgreSQL models, Alembic migrations, and repositories.
+5. Only after persistence and authorization are in place, expose activity-write endpoints.
+
+The health-only API scaffold does not authorize bypassing this order. Do not begin account tables or activity endpoints while the scientific input and calculation-provenance contracts remain unresolved.
