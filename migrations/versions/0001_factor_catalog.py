@@ -264,6 +264,13 @@ def upgrade() -> None:
 def downgrade() -> None:
     if op.get_bind().dialect.name == "postgresql":
         op.execute(
+            "DROP TRIGGER IF EXISTS trg_validate_factor_dataset_approval "
+            "ON factor_datasets"
+        )
+        op.execute(
+            "DROP FUNCTION IF EXISTS ecotrack_validate_dataset_approval()"
+        )
+        op.execute(
             "DROP TRIGGER IF EXISTS trg_no_factor_insert_into_published_dataset "
             "ON emission_factors"
         )
