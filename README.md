@@ -271,6 +271,10 @@ Each component has a distinct responsibility:
 
 This is a proposed structure. The actual repository may organize its code differently.
 
+## Deterministic calculation engine
+
+The backend now includes an initial Decimal-based calculation path that resolves an approved factor from a versioned dataset, applies an explicit rounding policy, and returns an immutable calculation snapshot. This is a domain capability only: no production factor dataset is bundled, and the API does not expose it yet. See [the calculation engine architecture](docs/architecture/calculation-engine.md).
+
 ## Optional HTTP API
 
 EcoTrack also includes an initial FastAPI service boundary. The calculation library remains usable without installing the web-service dependencies.
