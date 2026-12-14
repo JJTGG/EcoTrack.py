@@ -10,7 +10,7 @@ Keep every value currently defined in `ecotrack/calculations.py` classified as a
 
 Several credible regional sources exist. They differ in geography, system boundaries, activity units, update cadence, and redistribution terms. A dataset cannot be selected merely because it publishes a number for a category.
 
-The next factor milestone is to build a provenance and eligibility model, then approve specific factor records individually. This assessment does not import or endorse any factor values.
+The provenance and eligibility model is now implemented as an isolated registry in `ecotrack/factors.py`. No factor records or external values have been imported. The next factor milestone is independent review and approval of individual source records. This assessment does not import or endorse any factor values.
 
 ## Candidate sources
 
@@ -148,7 +148,7 @@ Published dataset versions are immutable. A correction creates a new version. A 
 ## Recommended next decisions
 
 1. Keep current defaults labelled illustrative and unavailable for production estimates.
-2. Design the factor registry and immutable dataset metadata around the provenance contract above.
+2. Populate the registry only with individually reviewed records that satisfy the provenance contract; preserve immutable dataset versions.
 3. Assess the Nigeria NEFDB candidate and the official Nigeria inventory factors independently; do not automatically adopt either.
 4. Prepare UK and Australia regional dataset import specifications from their 2026 publications.
 5. Resolve IEA and food-data redistribution terms before bundling those datasets.
