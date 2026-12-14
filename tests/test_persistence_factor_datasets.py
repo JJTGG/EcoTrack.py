@@ -104,10 +104,9 @@ def test_dataset_version_is_not_overwritten(session):
     save_factor_dataset(session, dataset)
     session.commit()
 
-    save_factor_dataset(session, dataset)
-
     with pytest.raises(IntegrityError):
-        session.flush()
+        save_factor_dataset(session, dataset)
+    session.rollback()
 
 
 def test_missing_dataset_version_raises_domain_error(session):
