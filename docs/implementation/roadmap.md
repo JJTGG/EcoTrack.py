@@ -56,7 +56,9 @@ The factor registry and request schemas are provisional domain foundations. They
 
 **Implemented:** Provisional request schemas, factor record validation, exact-geography registry resolution, and candidate-source assessment.
 
-**Outstanding:** Dataset-level immutable version objects, calculation snapshot/provenance contract, rounding policy, refined domain inputs, factor-source approvals, and calculation-path integration.
+**Implemented:** Immutable dataset manifests with canonical SHA-256 content fingerprints and calculation snapshot records preserving canonical inputs, exact factor/dataset identity, result units, calculation version, and rounding-policy identifier.
+
+**Outstanding:** Rounding-policy implementation, activity-date factor resolution integration, refined domain inputs, factor-source approvals, calculation-path integration, and persistence of immutable snapshots.
 
 **Exit:** Only reviewed factors can produce production estimates; unsupported cases return explicit unavailable/unsupported states.
 
