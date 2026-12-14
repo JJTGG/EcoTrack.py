@@ -1,1 +1,2 @@
-fastapi>=0.117.1,<1.0
+# Install the package with its HTTP service dependencies from the repository root.
+-e .[api]
