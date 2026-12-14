@@ -379,3 +379,7 @@ Thank you to everyone who contributes code, reports issues, improves the documen
 ***
 
 *EcoTrack is an educational and personal tracking tool. Its estimates should not be treated as verified carbon accounting, financial advice, or official environmental certification.*
+
+## Project documentation
+
+The product requirements, platform architecture, API contract, and implementation roadmap are maintained in the [docs directory](docs/README.md).
