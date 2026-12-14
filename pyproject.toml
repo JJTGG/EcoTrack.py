@@ -21,6 +21,9 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
+api = [
+    "fastapi>=0.117.1,<1.0",
+]
 dev = [
     "pytest>=8.0,<10.0",
 ]
