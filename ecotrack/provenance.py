@@ -122,8 +122,15 @@ class CalculationSnapshot:
             decoded = json.loads(self.input_json)
         except (TypeError, json.JSONDecodeError) as exc:
             raise ValueError("input_json must be valid JSON.") from exc
+        if not isinstance(decoded, dict):
+            raise ValueError("input_json must encode a JSON object.")
         if _canonical_json(decoded) != self.input_json:
             raise ValueError("input_json must use canonical JSON encoding.")
+
+        for name in ("input_sha256", "dataset_sha256"):
+            digest = getattr(self, name)
+            if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+                raise ValueError(f"{name} must be a lowercase SHA-256 hex digest.")
 
         actual_hash = sha256(self.input_json.encode("utf-8")).hexdigest()
         if actual_hash != self.input_sha256:
