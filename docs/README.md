@@ -1,0 +1,23 @@
+# EcoTrack documentation
+
+This directory contains the canonical product, platform, API, and delivery documentation for the backend and calculation platform.
+
+## Start here
+
+- [Product requirements](product/requirements.md): product definition, users, functional scope, scientific integrity, privacy, and release criteria.
+- [ADR 0001: Platform architecture](architecture/decisions/0001-platform-architecture.md): selected target architecture and technology decisions.
+- [Initial API contract](architecture/api-contract.md): versioned REST route inventory and common conventions.
+- [Backend implementation roadmap](implementation/roadmap.md): phases, dependencies, and exit criteria.
+
+## Documentation ownership
+
+This repository owns the canonical product requirements, calculation methodology, API contract, and platform architecture decisions. The frontend repository owns client-specific architecture and integration documentation.
+
+These documents describe target behavior unless explicitly marked as implemented. Update affected ADRs and contracts when a decision changes.
+
+## Status vocabulary
+
+- **Current:** verified in the repository or running system.
+- **Target:** selected direction not necessarily implemented.
+- **Proposed:** under evaluation.
+- **Blocked:** cannot proceed until a named prerequisite is satisfied.
