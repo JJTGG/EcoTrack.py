@@ -14,7 +14,8 @@
 - Candidate factor sources and their methodological/licensing limitations are documented. No external factor dataset or factor record has been approved or imported.
 - Latest verified GitHub Actions run: 119 tests passed on each Python 3.10–3.13 matrix job; package build and installed-wheel smoke test passed. Wheel/source builds, package metadata validation, installed-wheel smoke test, and dependency checks passed.
 - The frontend repository rename to `JJTGG/EcoTrack.js` is confirmed. Its post-rename static build and GitHub Pages deployment jobs passed.
-- A proposed personal-data/workspace schema document now defines identity, sessions, personal workspaces, memberships, activity ownership, immutable calculation snapshots, idempotency, and security controls. It is design documentation only; no account/activity tables or endpoints were added.
+- A proposed personal-data/workspace schema document defines identity, sessions, personal workspaces, memberships, activity ownership, immutable calculation snapshots, idempotency, and security controls. It is design documentation only; no account/activity tables or endpoints were added.
+- A proposed activity input contract now documents transportation measurement bases, electricity/fuel context, food taxonomy and mass, event-versus-interval time semantics, and calculation provenance. It does not approve any factor source or finalize the public API.
 
 The factor registry and request schemas are provisional domain foundations. They are not yet connected to calculation, persistence, or API activity routes.
 
@@ -62,7 +63,9 @@ The factor registry and request schemas are provisional domain foundations. They
 
 **Implemented:** Initial deterministic calculation engine resolves an approved factor by exact geography and activity date, rejects implicit unit conversion, calculates with Decimal arithmetic, applies an explicit rounding policy, and creates an immutable provenance snapshot.
 
-**Outstanding:** Refined domain inputs, factor-source approvals, source-specific calculation models and unit conversions, API integration, and persistence of immutable snapshots.
+**Documented:** Proposed category-specific activity input requirements and unresolved scientific/API decisions are in [the activity input contract](../scientific/activity-input-contract.md). The proposal deliberately does not claim that any category is ready for production.
+
+**Outstanding:** Refined source-specific schemas, factor-source approvals, source-specific calculation models and unit conversions, API integration, and persistence of immutable snapshots.
 
 **Exit:** Only reviewed factors can produce production estimates; unsupported cases return explicit unavailable/unsupported states.
 
@@ -124,12 +127,13 @@ The factor registry and request schemas are provisional domain foundations. They
 
 ## Next implementation order
 
-1. Finalize source-specific activity inputs, units, calculation boundaries, and validation.
-2. Approve individual factor records only after scientific and licensing review.
-3. Review the [personal data and workspace schema proposal](../architecture/personal-data-model.md) against the API and frontend contracts; resolve identity, session, activity revision, idempotency, and deletion policies.
-4. Execute the existing factor-catalog migration and PostgreSQL-specific triggers against a real PostgreSQL test service; add PostgreSQL integration CI.
-5. Only after gates 1–4, implement explicit identity, workspace, activity, and immutable snapshot migrations.
-6. Add repository/application-service transaction layers and PostgreSQL integration tests.
-7. Implement authentication, CSRF, and workspace authorization before exposing user activity endpoints.
+1. Review the activity input proposal and choose the first-release category/method scope.
+2. Review candidate factor sources category by category; approve only records that pass scientific, geographic, methodology, and licensing checks.
+3. Finalize source-specific activity schemas, units, conversions, boundaries, event/interval semantics, and unsupported-coverage behavior.
+4. Review the [personal data and workspace schema proposal](../architecture/personal-data-model.md) against the API and frontend contracts; resolve identity, session, activity revision, idempotency, and deletion policies.
+5. Execute the existing factor-catalog migration and PostgreSQL-specific triggers against a real PostgreSQL test service; add PostgreSQL integration CI.
+6. Only after gates 1–5, implement explicit identity, workspace, activity, and immutable snapshot migrations.
+7. Add repository/application-service transaction layers and PostgreSQL integration tests.
+8. Implement authentication, CSRF, and workspace authorization before exposing user activity endpoints.
 
-The health-only API scaffold does not authorize bypassing this order. The personal-data schema document is a proposal, not an implemented or approved database contract. Do not create account/activity tables or expose activity endpoints while the named prerequisites remain unresolved.
+The health-only API scaffold does not authorize bypassing this order. The activity-input and personal-data documents are proposals, not implemented or approved contracts. Do not create account/activity tables or expose activity endpoints while the named prerequisites remain unresolved.
