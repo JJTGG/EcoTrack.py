@@ -170,7 +170,7 @@ def upgrade() -> None:
             LANGUAGE plpgsql
             AS $
             BEGIN
-                IF NEW.status = 'approved' AND OLD.status <> 'approved' THEN
+                IF NEW.status = 'approved' THEN
                     IF NEW.redistribution_approved IS NOT TRUE THEN
                         RAISE EXCEPTION
                             'Dataset approval requires redistribution permission';
@@ -199,7 +199,7 @@ def upgrade() -> None:
         op.execute(
             """
             CREATE TRIGGER trg_validate_factor_dataset_approval
-            BEFORE UPDATE OF status ON factor_datasets
+            BEFORE INSERT OR UPDATE OF status ON factor_datasets
             FOR EACH ROW
             EXECUTE FUNCTION ecotrack_validate_dataset_approval();
             """
