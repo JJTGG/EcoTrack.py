@@ -47,6 +47,10 @@ def upgrade() -> None:
             name="ck_factor_dataset_status",
         ),
         sa.CheckConstraint(
+            "status <> 'approved' OR redistribution_approved = true",
+            name="ck_factor_dataset_approved_license",
+        ),
+        sa.CheckConstraint(
             "length(content_sha256) = 64",
             name="ck_factor_dataset_digest_length",
         ),
@@ -60,6 +64,7 @@ def upgrade() -> None:
 
     op.create_table(
         "emission_factors",
+        sa.Column("id", sa.Uuid(as_uuid=True), nullable=False),
         sa.Column("factor_id", sa.String(length=160), nullable=False),
         sa.Column("dataset_record_id", sa.Uuid(as_uuid=True), nullable=False),
         sa.Column("category", sa.String(length=80), nullable=False),
@@ -100,12 +105,19 @@ def upgrade() -> None:
             "status IN ('draft', 'reviewed', 'approved', 'retired')",
             name="ck_emission_factor_status",
         ),
+        sa.CheckConstraint(
+            "status <> 'approved' OR redistribution_approved = true",
+            name="ck_emission_factor_approved_license",
+        ),
         sa.ForeignKeyConstraint(
             ["dataset_record_id"],
             ["factor_datasets.id"],
             ondelete="RESTRICT",
         ),
-        sa.PrimaryKeyConstraint("factor_id"),
+        sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint(
+            "dataset_record_id", "factor_id", name="uq_dataset_factor_key"
+        ),
     )
     op.create_index(
         "ix_emission_factors_dataset_record_id",
