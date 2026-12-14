@@ -289,7 +289,7 @@ uvicorn ecotrack.api:app --reload
 
 The initial service exposes `/health/live`, `/health/ready`, and generated OpenAPI documentation at `/openapi.json`. Activity-write endpoints are intentionally not available yet: durable persistence, account isolation, authorization, and approved emission-factor datasets must be implemented first.
 
-The provisional request-validation models are documented in [the API schema specification](docs/implementation/activity-request-schemas.md). See the [backend API foundation](docs/implementation/api-foundation.md) for current limitations.
+The provisional request-validation models are documented in [the API schema specification](docs/implementation/activity-request-schemas.md). Factor provenance and exact-geography selection are defined in the [factor registry](docs/architecture/factor-registry.md). See the [backend API foundation](docs/implementation/api-foundation.md) for current limitations.
 
 ## Contributing
 
