@@ -33,7 +33,7 @@ The core `ecotrack` package remains independently importable without importing F
 
 No activity-write endpoint is exposed yet. The existing tracker stores data only in process memory and has no user or workspace isolation. Exposing it through a global API object would create cross-user data leakage and false persistence expectations.
 
-Activity endpoints must wait until durable repositories, account/workspace authorization, and transaction boundaries are implemented. The existing calculation functions remain the domain calculation source.
+Activity endpoints must wait until durable repositories, account/workspace authorization, and transaction boundaries are implemented. The existing calculation functions remain the domain calculation source. The new [factor registry](../architecture/factor-registry.md) is not connected to these functions and contains no approved records.
 
 The readiness endpoint currently checks only that the application responds. It must include database and other critical dependency checks when those dependencies are introduced.
 
