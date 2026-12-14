@@ -15,7 +15,7 @@ The product direction is an open-source, multi-user sustainability platform. It 
 Adopt a two-repository architecture:
 
 1. **JJTGG/EcoTrack.py** owns the Python domain library, authoritative calculation logic, factor metadata, REST API, persistence integration, and backend tests.
-2. **JJTGG/experiment01.js** owns the Next.js web client and consumes the backend through the versioned API.
+2. **JJTGG/EcoTrack.js** owns the Next.js web client and consumes the backend through the versioned API.
 3. **PostgreSQL** is the primary persistent data store.
 4. The calculation domain remains usable as a Python library without requiring FastAPI, a database, or frontend dependencies.
 5. The API is the application boundary. The frontend must not duplicate authoritative calculation logic or embed production emission factors.
