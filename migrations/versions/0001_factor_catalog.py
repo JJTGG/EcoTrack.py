@@ -137,8 +137,13 @@ def upgrade() -> None:
             RETURNS trigger
             LANGUAGE plpgsql
             AS $$
+            DECLARE parent_status text;
             BEGIN
-                IF OLD.status IN ('approved', 'retired') THEN
+                SELECT status INTO parent_status
+                FROM factor_datasets
+                WHERE id = OLD.dataset_record_id;
+                IF OLD.status IN ('approved', 'retired')
+                   OR parent_status IN ('approved', 'retired') THEN
                     RAISE EXCEPTION
                         'Published factor records are immutable; create a new dataset version';
                 END IF;
@@ -156,6 +161,47 @@ def upgrade() -> None:
             BEFORE UPDATE OR DELETE ON emission_factors
             FOR EACH ROW
             EXECUTE FUNCTION ecotrack_reject_published_factor_mutation();
+            """
+        )
+        op.execute(
+            """
+            CREATE FUNCTION ecotrack_validate_dataset_approval()
+            RETURNS trigger
+            LANGUAGE plpgsql
+            AS $
+            BEGIN
+                IF NEW.status = 'approved' AND OLD.status <> 'approved' THEN
+                    IF NEW.redistribution_approved IS NOT TRUE THEN
+                        RAISE EXCEPTION
+                            'Dataset approval requires redistribution permission';
+                    END IF;
+                    IF NOT EXISTS (
+                        SELECT 1 FROM emission_factors
+                        WHERE dataset_record_id = NEW.id
+                    ) THEN
+                        RAISE EXCEPTION
+                            'An approved dataset must contain at least one factor';
+                    END IF;
+                    IF EXISTS (
+                        SELECT 1 FROM emission_factors
+                        WHERE dataset_record_id = NEW.id
+                          AND (status <> 'approved' OR redistribution_approved IS NOT TRUE)
+                    ) THEN
+                        RAISE EXCEPTION
+                            'Every factor in an approved dataset must be approved and redistributable';
+                    END IF;
+                END IF;
+                RETURN NEW;
+            END;
+            $;
+            """
+        )
+        op.execute(
+            """
+            CREATE TRIGGER trg_validate_factor_dataset_approval
+            BEFORE UPDATE OF status ON factor_datasets
+            FOR EACH ROW
+            EXECUTE FUNCTION ecotrack_validate_dataset_approval();
             """
         )
         op.execute(
