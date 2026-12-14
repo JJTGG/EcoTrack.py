@@ -67,19 +67,30 @@ class EnergyActivityInputs(RequestModel):
     consumption: EnergyInput
 
 
+class FoodMass(RequestModel):
+    value: NonNegativeDecimal
+    unit: Literal["g", "kg"]
+
+
 class DietaryInputs(RequestModel):
-    food_type: Literal[
-        "beef",
-        "lamb",
-        "pork",
-        "chicken",
-        "fish",
-        "dairy",
-        "vegetarian",
-        "vegan",
-        "plant_based",
-    ]
-    servings: NonNegativeDecimal
+    food_item: str = Field(min_length=1, max_length=120)
+    mass: FoodMass
+
+    @field_validator("food_item")
+    @classmethod
+    def require_food_product(cls, value: str) -> str:
+        """Reject broad diet-pattern labels that do not identify a food."""
+        if value.casefold() in {
+            "omnivore",
+            "vegetarian",
+            "vegan",
+            "plant-based",
+            "plant_based",
+        }:
+            raise ValueError(
+                "food_item must identify a food product, not a diet pattern."
+            )
+        return value
 
 
 class TransportationActivityCreate(ActivityCreateBase):
