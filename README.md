@@ -1,5 +1,7 @@
 # EcoTrack
 
+> **Alpha toolkit:** the implemented Python calculation engine, optional API health endpoints, factor registry and initial database foundation are distinct from the proposed end-user tracking product. See [EcoTrack.js](https://github.com/JJTGG/EcoTrack.js) for the separate web prototype.
+
 **Track your footprint. Understand your impact. Build a greener future.**
 
 EcoTrack is an open-source, Python-based tool that helps you monitor and understand your personal carbon footprint. By tracking everyday activities such as transportation, household energy consumption, and dietary choices, EcoTrack estimates your carbon emissions and helps you identify opportunities to live more sustainably.
@@ -59,16 +61,14 @@ git --version
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/ecotrack.git
+git clone https://github.com/JJTGG/EcoTrack.py.git
 ```
 
 Navigate into the project directory:
 
 ```bash
-cd ecotrack
+cd EcoTrack.py
 ```
-
-Replace `your-username` with the GitHub username or organization hosting the repository.
 
 ### 2. Create a virtual environment
 
@@ -316,8 +316,8 @@ Browse the project's GitHub Issues to find an existing task. For substantial new
 Create your own fork on GitHub, then clone it locally.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ecotrack.git
-cd ecotrack
+git clone https://github.com/YOUR_USERNAME/EcoTrack.py.git
+cd EcoTrack.py
 ```
 
 **3. Create a feature branch**
@@ -388,13 +388,11 @@ This roadmap represents possible future development, not a promise that these fe
 
 ## License
 
-EcoTrack is intended to be distributed under the **MIT License**.
+EcoTrack is distributed under the [MIT License](LICENSE).
 
 The MIT License permits users to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the software, subject to its terms and copyright notice requirements.
 
 See the `LICENSE` file for the complete license text.
-
-If the repository does not yet contain that file, add the official MIT License text before describing the project as released under the MIT License.
 
 ## Acknowledgments
 
